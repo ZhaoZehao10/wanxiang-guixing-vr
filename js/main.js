@@ -39,7 +39,7 @@ function openAbout() {
   const body = $('about-body');
   if (!body) return;
   body.textContent = '万象归形 · 3D / WebXR 拼图\n版本：v' + APP_VERSION + '\n构建：' + BUILD_INFO
-    + '\n\n操作：拖动旋转视角，滚轮/双指缩放，拖动拼图块到目标位置；点击 HUD 相机保存截图，VR 头显可直接进入沉浸模式。'
+    + '\n\n操作：拖动旋转视角，滚轮/双指缩放，拖动拼图块到目标位置；点击 HUD 相机保存截图，VR 头显可直接进入沉浸模式。键盘：H 提示，F 全屏。'
     + '\n\n项目：https://github.com/ZhaoZehao10/wanxiang-guixing-vr';
   $('about').classList.remove('hidden');
 }
@@ -48,7 +48,7 @@ function closeAbout() { $('about').classList.add('hidden'); }
 function openChangelog() { $('changelog-body').textContent = changelogText(); $('changelog').classList.remove('hidden'); }
 function closeChangelog() { $('changelog').classList.add('hidden'); }
 
-const APP_VERSION = '1.78.0';
+const APP_VERSION = '1.79.0';
 const BUILD_INFO = '32 模型 · 156 关 · 7 配色 · 19 主题';
 
 // 各模型实际支持的难度（8 块为可选档：圣诞树无解，其余 11 个模型支持）
@@ -3397,6 +3397,16 @@ function duelRecord(secs, n) {
   }
   $('duel').classList.remove('hidden');
 }
+
+
+// 桌面键盘快捷键：H 提示 / F 全屏
+document.addEventListener('keydown', (e) => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const key = String(e.key || '').toLowerCase();
+  if (key === 'h' && state.mode === 'playing') { e.preventDefault(); triggerHint(); }
+  if (key === 'f') { e.preventDefault(); try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (err) { /* ignore */ } }
+});
 
 // ---------------- 首次上手引导 ----------------
 // 只在"真实 UI 开局"时出现一次；测试/脚本直接调 startGame 不触发，避免干扰自动化。
